@@ -48,33 +48,31 @@ public class Project_Emily_McDonough
             reader.nextLine();
          }
          
-         Policy pol = new Policy (polNumber, provName, polNameFirst, polNameLast, polAge, polSmoke, polHeight, polWeight);
-         data.add(pol);
+         data.add(new Policy (polNumber, provName, polNameFirst, polNameLast, polAge, polSmoke, polHeight, polWeight));
       }
       
       reader.close();
       
-      for(int i =0; i < data.size(); i++) {
-         System.out.println("Policy Number: " + data.get(i).getPolNumber());
-         System.out.println("Provider Name: " + data.get(i).getProvName());
-         System.out.println("Policyholder's First Name: " + data.get(i).getPolNameFirst());
-         System.out.println("Policyholder's Last Name: " + data.get(i).getPolNameLast());
-         System.out.println("Policyholder's Age: " + data.get(i).getPolAge());
-         System.out.println("Policyholder's Smoking Status: " + data.get(i).getPolSmoke());
-         if (polSmoke.equalsIgnoreCase("non-smoker")) {
-            smokelessNo +=1;
+      for(Policy policy : data) {
+         System.out.println("Policy Number: " + policy.getPolNumber());
+         System.out.println("Provider Name: " + policy.getProvName());
+         System.out.println("Policyholder's First Name: " + policy.getPolNameFirst());
+         System.out.println("Policyholder's Last Name: " + policy.getPolNameLast());
+         System.out.println("Policyholder's Age: " + policy.getPolAge());
+         System.out.println("Policyholder's Smoking Status: " + policy.getPolSmoke());
+         if (policy.getPolSmoke().equalsIgnoreCase("smoker")) {
+            smokeNo ++;
+         } else {
+            smokelessNo ++;
          }
-         else {
-            smokeNo +=1;
-         }
-         System.out.println("Policyholder's Height: " + data.get(i).getPolHeight());
-         System.out.println("Policyholder's Weight: " + data.get(i).getPolWeight());
-         System.out.println("Policyholder's BMI: " + data.get(i).bmiCalc(polHeight, polWeight, bmi));
-         System.out.println("Policy Price: " + data.get(i).feeCalc(polAge, polSmoke, bmi, feeTotal));
+         System.out.println("Policyholder's Height: " + policy.getPolHeight());
+         System.out.println("Policyholder's Weight: " + policy.getPolWeight());
+         System.out.printf("Policyholder's BMI: %.2f \n", policy.bmiCalc(polHeight, polWeight, bmi));
+         System.out.printf("Policy Price: %.2f \n", policy.feeCalc(polAge, polSmoke, bmi, feeTotal));
+         System.out.println();
       }
       
       System.out.println("The number of policies with a smoker is " + smokeNo);
       System.out.println("The number of policies with a non-smoker is " + smokelessNo); 
-// currently the smoker count and the displays for BMI and price are bugged. yet another thing i need to work on next time because i'm tired
 	}
 }

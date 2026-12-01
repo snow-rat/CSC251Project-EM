@@ -16,32 +16,6 @@ public class Policy
       polWeight = pWeight;
    }
 
-// setters
-   public void setPolNumber(String polNumber) {
-      polNumber = pNo;
-   }
-   public void setProvName(String provName) {
-      provName = prName;
-   }
-   public void setPolNameFirst(String polNameFirst) {
-      polNameFirst = pNameF;
-   }
-   public void setPolNameLast(String polNameLast) {
-      polNameLast = pNameL;
-   }
-   public void setPolAge(double polAge) {
-      polAge = pAge;
-   }
-   public void setPolAge(String polSmoke) {
-      polSmoke = pSmoke;
-   }
-   public void setPolAge(double polHeight) {
-      polHeight = pHeight;
-   }
-   public void setPolAge(double polWeight) {
-      polWeight = pWeight;
-   }
-
 // getters
    public String getPolNumber() {
       return polNumber;
@@ -68,11 +42,36 @@ public class Policy
       return polWeight;
    }
    
+// setters
+   public void setPolNumber(String pNo) {
+      polNumber = pNo;
+   }
+   public void setProvName(String prName) {
+      provName = prName;
+   }
+   public void setPolNameFirst(String pNameF) {
+      polNameFirst = pNameF;
+   }
+   public void setPolNameLast(String pNameL) {
+      polNameLast = pNameL;
+   }
+   public void setPolAge(double pAge) {
+      polAge = pAge;
+   }
+   public void setPolSmoke(String pSmoke) {
+      polSmoke = pSmoke;
+   }
+   public void setPolHeight(double pHeight) {
+      polHeight = pHeight;
+   }
+   public void setPolWeight(double pWeight) {
+      polWeight = pWeight;
+   }
+   
 
 // calculates bmi using height and weight
    public double bmiCalc(double polHeight, double polWeight, double bmi){
-      bmi = (polWeight * 703) / (polHeight * polHeight);
-      System.out.format("%.2f", bmi);
+      bmi = (polWeight * 703) / (polHeight * polHeight);      
       return bmi;
     }
     
@@ -104,8 +103,7 @@ public class Policy
          bmiFee = 0;
       }
    
-      feeTotal = baseFee + ageFee + smokeFee + bmiFee;
-      System.out.format("%.2f", feeTotal);
+      feeTotal = baseFee + ageFee + smokeFee + bmiFee;      
       return feeTotal;
    }
 
